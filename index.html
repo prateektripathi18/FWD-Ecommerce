@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopEase — E-Commerce Showcase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>ShopEase</h1></div>
+    <div class="search"><input type="text" id="searchBox" placeholder="Search products..."></div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="darkToggle">🌙</button>
+      <button class="icon-btn" id="cartBtn">🛒 <span id="cartCount">0</span></button>
+      <div class="profile-menu">
+        <button class="icon-btn" id="profileBtn">👤</button>
+        <div class="menu-panel" id="profileMenu">
+          <button onclick="openAuth('login')">Login</button>
+          <button onclick="openAuth('signup')">Signup</button>
+          <button onclick="showOrders()">My Orders</button>
+          <button onclick="showProducts()">My Products</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="hero">
+      <div class="banner">Big Sale Today!</div>
+    </div>
+  </div>
+
+  <!-- Ad Slider Section -->
+  <div class="container">
+    <div class="ad-slider">
+      <div class="ad-slider-track" id="adTrack">
+        <div class="ad-slide"><img src="diwali salee.webp" alt="Ad 1"></div>
+        <div class="ad-slide"><img src="diwali salee.webp" alt="Ad 2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container controls">
+    <div class="filters">
+      <h3>Filter by Category</h3>
+      <select id="categoryFilter">
+        <option value="all">All</option>
+        <option value="Clothes">Clothes</option>
+        <option value="Shoes">Shoes</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Jewellery">Jewellery</option>
+        <option value="Beauty and health">Beauty and health</option>
+      </select>
+    </div>
+    <div class="products-wrap">
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </div>
+
+  <footer>© 2025 ShopEase. Built with ❤️</footer>
+
+  <!-- Popup Ad -->
+  <div class="modal-backdrop" id="popupAd">
+    <div class="modal popup">
+      <button class="close" onclick="document.getElementById('popupAd').style.display='none'">✖</button>
+      <h2>🎉 Special Offer!</h2>
+      <p>Get <b>20% OFF</b> on your first order. Use code: <b>SALE20</b></p>
+      <button class="btn" onclick="document.getElementById('popupAd').style.display='none'">Shop Now</button>
+    </div>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <img id="modalImg" src="" alt="">
+      <div class="info">
+        <button class="close" onclick="closeModal()">✖</button>
+        <h2 id="modalTitle"></h2>
+        <p class="muted" id="modalCategory"></p>
+        <p id="modalPrice"></p>
+        <button class="btn" onclick="addToCart()">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="info">
+        <button class="close" onclick="closeCart()">✖</button>
+        <h2>My Cart</h2>
+        <ul id="cartItems"></ul>
+        <button class="btn" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="info">
+        <button class="close" onclick="closeAuth()">✖</button>
+        <h2 id="authTitle">Login</h2>
+        <form class="form" id="authForm">
+          <input type="text" id="authUser" placeholder="Username" required />
+          <input type="password" id="authPass" placeholder="Password" required />
+          <button class="btn" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
